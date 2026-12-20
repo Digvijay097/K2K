@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2K Backpackers | Treks, camping and custom trips across India</title>
+<meta name="description" content="K2K Backpackers organizes treks, camping trips and customized backpacking packages from Nashik, Mumbai, Pune and Sambhajinagar. Kashmir to Kanyakumari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12202A; --pine:#2F5D50; --snow:#F5F8F7; --mist:#DCE6E3; --ochre:#E2A93B; --text:#26343C;
+  --head:'Familjen Grotesk','Trebuchet MS',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--snow);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:10px}
+section{padding:72px 0}
+.lead{max-width:60ch;margin-bottom:32px}
+
+/* nav */
+header{background:var(--ink);position:sticky;top:0;z-index:5}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--head);font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}
+.logo span{color:var(--ochre)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav ul a{color:var(--mist);text-decoration:none;font-size:.95rem}
+nav ul a:hover{color:#fff}
+@media(max-width:700px){nav ul{display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:80px 0 0;overflow:hidden}
+.hero h1{color:#fff;font-size:clamp(2.8rem,9vw,6rem);max-width:12ch;letter-spacing:-.02em}
+.hero p{max-width:50ch;margin:22px 0 30px;color:var(--mist);font-size:1.1rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ochre);background:var(--ochre);color:var(--ink);cursor:pointer;font-family:var(--body);font-size:1rem}
+.btn:hover{background:#f0bb55}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--mist)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.ridge{display:block;width:100%;height:auto;margin-top:40px}
+.route{background:var(--pine);color:#fff;padding:16px 0;font-family:var(--head);font-size:1.05rem}
+.route .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* trips */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:8px 16px;border-radius:999px;border:2px solid var(--pine);background:transparent;color:var(--pine);font-family:var(--body);font-weight:600;font-size:.95rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pine);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.trip{background:#fff;border-left:6px solid var(--pine);padding:22px;display:flex;flex-direction:column;gap:8px}
+.trip[hidden]{display:none}
+.trip h3{font-size:1.4rem}
+.meta{font-size:.92rem;color:#51636b}
+.price{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--ink);margin-top:auto}
+.trip a.btn{text-align:center;margin-top:6px;padding:10px 18px}
+
+/* custom */
+.custom{background:var(--mist)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:5px}
+input,select,textarea{font:inherit;padding:11px 12px;border:2px solid #b9c8c3;border-radius:6px;background:#fff;color:var(--text)}
+textarea{min-height:80px;resize:vertical}
+.note{font-size:.9rem;color:#51636b}
+
+/* cities, safety */
+.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.city{border-top:4px solid var(--ochre);padding:14px 0}
+.city h3{font-size:1.3rem}
+ul.tick{list-style:none;display:grid;gap:10px;max-width:62ch}
+ul.tick li{padding-left:28px;position:relative}
+ul.tick li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid var(--pine);border-bottom:3px solid var(--pine);transform:rotate(-45deg)}
+
+footer{background:var(--ink);color:var(--mist);padding:44px 0;font-size:.95rem}
+footer a{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:6;background:#25D366;color:#073b1b;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">K<span>2</span>K Backpackers</a>
+      <ul>
+        <li><a href="#trips">Trips</a></li>
+        <li><a href="#custom">Custom packages</a></li>
+        <li><a href="#cities">Departure cities</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1>Kashmir to Kanyakumari.</h1>
+    <p>Treks, camping trips and backpacking journeys led by K2K Backpackers. Join a group trip from your city, or tell us where you want to go and we’ll plan it.</p>
+    <div class="btns">
+      <a class="btn" href="#trips">See upcoming trips</a>
+      <a class="btn ghost" href="#custom">Plan a custom trip</a>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160 L0 110 L120 60 L200 100 L330 20 L430 90 L520 50 L640 110 L760 40 L880 95 L980 55 L1100 100 L1200 70 L1200 160 Z" fill="#2F5D50"/>
+  </svg>
+</div>
+<div class="route"><div class="wrap"><span>Nashik</span><span>Mumbai</span><span>Pune</span><span>Sambhajinagar</span><span>and across India</span></div></div>
+
+<section id="trips">
+  <div class="wrap">
+    <h2>Upcoming trips</h2>
+    <p class="lead">Pick your city to see trips that start near you. Book or ask questions on WhatsApp.</p>
+    <div class="filters" role="group" aria-label="Filter by departure city">
+      <button class="chip" data-city="all" aria-pressed="true">All cities</button>
+      <button class="chip" data-city="nashik" aria-pressed="false">Nashik</button>
+      <button class="chip" data-city="mumbai" aria-pressed="false">Mumbai</button>
+      <button class="chip" data-city="pune" aria-pressed="false">Pune</button>
+      <button class="chip" data-city="sambhajinagar" aria-pressed="false">Sambhajinagar</button>
+    </div>
+    <div class="grid" id="tripGrid">
+      <article class="trip" data-cities="nashik mumbai pune">
+        <h3>Kalsubai Sunrise Trek</h3>
+        <p class="meta">Highest peak in Maharashtra · Moderate · 1 day</p>
+        <p>An early start, ladders on the final climb, and a sunrise above the Sahyadri. Good for first-time trekkers with some fitness.</p>
+        <p class="meta">Starts from: Nashik, Mumbai, Pune</p>
+        <p class="price">₹1,299 per person</p>
+        <a class="btn" href="#" data-trip="Kalsubai Sunrise Trek">Book on WhatsApp</a>
+      </article>
+      <article class="trip" data-cities="mumbai pune nashik">
+        <h3>Harishchandragad Night Camp</h3>
+        <p class="meta">Overnight camping · Moderate · 2 days</p>
+        <p>Trek up, camp near the cliff edge, and wake up above the clouds. Tents, dinner and breakfast are included.</p>
+        <p class="meta">Starts from: Mumbai, Pune, Nashik</p>
+        <p class="price">₹1,799 per person</p>
+        <a class="btn" href="#" data-trip="Harishchandragad Night Camp">Book on WhatsApp</a>
+      </article>
+      <article class="trip" data-cities="pune mumbai sambhajinagar">
+        <h3>Rajmachi Fireflies and Camping</h3>
+        <p class="meta">Camping · Easy · 2 days</p>
+        <p>A gentle trail, a campfire evening and a fort to explore. A good first trip for beginners and groups of friends.</p>
+        <p class="meta">Starts from: Pune, Mumbai, Sambhajinagar</p>
+        <p class="price">₹1,499 per person</p>
+        <a class="btn" href="#" data-trip="Rajmachi Camping">Book on WhatsApp</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="custom" class="custom">
+  <div class="wrap cols">
+    <div>
+      <h2>Plan a custom trip</h2>
+      <p class="lead">Going somewhere with friends, family or a college group? Tell us the destination, dates and budget. We’ll plan the route, stay, food and guides, from a local trek to Kashmir or Kanyakumari.</p>
+      <p class="note">Your details open in WhatsApp as a ready-to-send message. Nothing is stored on this website.</p>
+    </div>
+    <form id="customForm">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Starting city
+        <select name="city">
+          <option>Nashik</option><option>Mumbai</option><option>Pune</option><option>Sambhajinagar</option><option>Other</option>
+        </select>
+      </label>
+      <label>Where do you want to go?<input name="dest" required placeholder="Ladakh, Manali, Kerala, a local fort…"></label>
+      <label>Group size and dates<input name="when" required placeholder="8 people, last week of January"></label>
+      <label>Budget per person (optional)<input name="budget" inputmode="numeric" placeholder="₹"></label>
+      <label>Anything else?<textarea name="extra"></textarea></label>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="cities">
+  <div class="wrap">
+    <h2>Where we start from</h2>
+    <p class="lead">One team, four departure cities. Tell us your city and we’ll share the pickup point and timing.</p>
+    <div class="cities">
+      <div class="city"><h3>Nashik</h3><p>Home base. Sahyadri treks and weekend camps.</p></div>
+      <div class="city"><h3>Mumbai</h3><p>Early-morning departures for Sahyadri trails.</p></div>
+      <div class="city"><h3>Pune</h3><p>Forts, ridgelines and monsoon treks.</p></div>
+      <div class="city"><h3>Sambhajinagar</h3><p>Group trips and custom packages from Marathwada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="custom">
+  <div class="wrap">
+    <h2>How we keep trips safe</h2>
+    <p class="lead">Adventure is better when everyone gets home happy. This is what you can expect on every K2K trip.</p>
+    <ul class="tick">
+      <li>Experienced trek leaders who know the route and the weather.</li>
+      <li>A first-aid kit and a clear emergency plan on every trip.</li>
+      <li>A short briefing before each trek, and an emergency contact form for every participant.</li>
+      <li>Permits and permissions arranged wherever the area requires them.</li>
+      <li>Clear cancellation and refund terms, shared before you pay.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff;font-family:var(--head);font-size:1.2rem">K2K Backpackers</strong>
+      <p>Kashmir to Kanyakumari. Based in Nashik, trips across India.</p>
+    </div>
+    <div>
+      <p>WhatsApp: <a href="#" data-trip="">+91 94202 74009
+      <p>Instagram: <a href="https://instagram.com/k2k_backpackers">@k2kbackpackers</a></p>   
+      <p>Email: <a href="mailto:k2kbackpackers09@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#" data-trip="">Chat on WhatsApp</a>
+
+<script>
+// 1) Put your WhatsApp number here: country code + number, digits only (example: 919876543210)
+var WHATSAPP_NUMBER = "919420274009";
+
+function waLink(text){
+  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+}
+document.querySelectorAll("[data-trip]").forEach(function(a){
+  var t = a.getAttribute("data-trip");
+  var msg = t ? "Hi K2K Backpackers, I want to book: " + t + ". Please share the date, pickup point and details."
+              : "Hi K2K Backpackers, I’d like to know more about your trips.";
+  a.href = waLink(msg);
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+// City filter
+var chips = document.querySelectorAll(".chip");
+var trips = document.querySelectorAll(".trip");
+chips.forEach(function(c){
+  c.addEventListener("click", function(){
+    chips.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    c.setAttribute("aria-pressed","true");
+    var city = c.getAttribute("data-city");
+    trips.forEach(function(t){
+      t.hidden = !(city === "all" || t.getAttribute("data-cities").split(" ").indexOf(city) > -1);
+    });
+  });
+});
+
+// Custom trip form -> WhatsApp message
+document.getElementById("customForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target;
+  var lines = [
+    "Custom trip enquiry for K2K Backpackers",
+    "Name: " + f.name.value,
+    "Starting city: " + f.city.value,
+    "Destination: " + f.dest.value,
+    "Group size and dates: " + f.when.value
+  ];
+  if (f.budget.value) lines.push("Budget per person: ₹" + f.budget.value);
+  if (f.extra.value) lines.push("Notes: " + f.extra.value);
+  window.open(waLink(lines.join("\n")), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
