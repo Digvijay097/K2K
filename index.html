@@ -55,6 +55,9 @@ nav ul a:hover{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
 .trip{background:#fff;border-left:6px solid var(--pine);padding:22px;display:flex;flex-direction:column;gap:8px}
 .trip[hidden]{display:none}
+.trip-photo{position:relative;height:190px;overflow:hidden;margin:-22px -22px 10px}
+.trip-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.trip-photo figcaption{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:4px;background:rgba(18,32,42,.78);color:#fff;font-size:.78rem}
 .trip h3{font-size:1.4rem}
 .meta{font-size:.92rem;color:#51636b}
 .price{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--ink);margin-top:auto}
@@ -150,6 +153,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
     </div>
     <div class="grid" id="tripGrid">
       <article class="trip" data-trip-id="kalsubai" data-cities="nashik mumbai pune">
+        <figure class="trip-photo">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Illustrative photo of hikers on a mountain trail" loading="lazy" decoding="async">
+          <figcaption>Illustrative photo</figcaption>
+        </figure>
         <h3>Kalsubai Sunrise Trek</h3>
         <p class="meta">Highest peak in Maharashtra · Moderate · 1 day</p>
         <p>An early start, ladders on the final climb, and a sunrise above the Sahyadri. Good for first-time trekkers with some fitness.</p>
@@ -159,6 +166,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
         <button class="btn" type="button" data-open-trip="kalsubai">View itinerary &amp; request a date</button>
       </article>
       <article class="trip" data-trip-id="harishchandragad" data-cities="mumbai pune nashik">
+        <figure class="trip-photo">
+          <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Illustrative photo of a tent at a mountain campsite" loading="lazy" decoding="async">
+          <figcaption>Illustrative photo</figcaption>
+        </figure>
         <h3>Harishchandragad Night Camp</h3>
         <p class="meta">Overnight camping · Moderate · 2 days</p>
         <p>Trek up, camp near the cliff edge, and wake up above the clouds. Tents, dinner and breakfast are included.</p>
@@ -168,6 +179,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
         <button class="btn" type="button" data-open-trip="harishchandragad">View itinerary &amp; request a date</button>
       </article>
       <article class="trip" data-trip-id="rajmachi" data-cities="pune mumbai sambhajinagar">
+        <figure class="trip-photo">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Illustrative photo of a green forest trail" loading="lazy" decoding="async">
+          <figcaption>Illustrative photo</figcaption>
+        </figure>
         <h3>Rajmachi Fireflies and Camping</h3>
         <p class="meta">Camping · Easy · 2 days</p>
         <p>A gentle trail, a campfire evening and a fort to explore. A good first trip for beginners and groups of friends.</p>
