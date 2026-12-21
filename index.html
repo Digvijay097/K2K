@@ -58,7 +58,26 @@ nav ul a:hover{color:#fff}
 .trip h3{font-size:1.4rem}
 .meta{font-size:.92rem;color:#51636b}
 .price{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--ink);margin-top:auto}
-.trip a.btn{text-align:center;margin-top:6px;padding:10px 18px}
+.availability{font-size:.9rem;color:#51636b}
+.trip .btn{text-align:center;margin-top:6px;padding:10px 18px}
+
+/* trip details and booking request */
+dialog{width:min(620px,calc(100% - 28px));max-height:calc(100% - 32px);margin:auto;border:0;border-radius:12px;padding:0;color:var(--text);box-shadow:0 18px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,25,.72)}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 24px 0}
+.dialog-head h2{margin:0}
+.dialog-close{border:0;background:transparent;color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer}
+.dialog-body{padding:18px 24px 24px}
+.tab-list{display:flex;gap:8px;border-bottom:1px solid var(--mist);margin-bottom:16px}
+.tab{border:0;background:transparent;color:var(--text);font:600 .95rem var(--body);padding:10px 12px;border-bottom:3px solid transparent;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--pine);border-color:var(--pine)}
+.tab-panel{min-height:100px;margin-bottom:20px}
+.tab-panel ul{padding-left:22px}
+.booking-form{border-top:1px solid var(--mist);padding-top:18px}
+.booking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.booking-note{margin-top:12px}
+.booking-form .btn{width:100%;margin-top:14px}
+@media(max-width:520px){.booking-fields{grid-template-columns:1fr}.dialog-head,.dialog-body{padding-left:18px;padding-right:18px}}
 
 /* custom */
 .custom{background:var(--mist)}
@@ -130,33 +149,62 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
       <button class="chip" data-city="sambhajinagar" aria-pressed="false">Sambhajinagar</button>
     </div>
     <div class="grid" id="tripGrid">
-      <article class="trip" data-cities="nashik mumbai pune">
+      <article class="trip" data-trip-id="kalsubai" data-cities="nashik mumbai pune">
         <h3>Kalsubai Sunrise Trek</h3>
         <p class="meta">Highest peak in Maharashtra · Moderate · 1 day</p>
         <p>An early start, ladders on the final climb, and a sunrise above the Sahyadri. Good for first-time trekkers with some fitness.</p>
         <p class="meta">Starts from: Nashik, Mumbai, Pune</p>
         <p class="price">₹1,299 per person</p>
-        <a class="btn" href="#" data-trip="Kalsubai Sunrise Trek">Book on WhatsApp</a>
+        <p class="availability">Choose a preferred date; we’ll confirm availability.</p>
+        <button class="btn" type="button" data-open-trip="kalsubai">View itinerary &amp; request a date</button>
       </article>
-      <article class="trip" data-cities="mumbai pune nashik">
+      <article class="trip" data-trip-id="harishchandragad" data-cities="mumbai pune nashik">
         <h3>Harishchandragad Night Camp</h3>
         <p class="meta">Overnight camping · Moderate · 2 days</p>
         <p>Trek up, camp near the cliff edge, and wake up above the clouds. Tents, dinner and breakfast are included.</p>
         <p class="meta">Starts from: Mumbai, Pune, Nashik</p>
         <p class="price">₹1,799 per person</p>
-        <a class="btn" href="#" data-trip="Harishchandragad Night Camp">Book on WhatsApp</a>
+        <p class="availability">Choose a preferred date; we’ll confirm availability.</p>
+        <button class="btn" type="button" data-open-trip="harishchandragad">View itinerary &amp; request a date</button>
       </article>
-      <article class="trip" data-cities="pune mumbai sambhajinagar">
+      <article class="trip" data-trip-id="rajmachi" data-cities="pune mumbai sambhajinagar">
         <h3>Rajmachi Fireflies and Camping</h3>
         <p class="meta">Camping · Easy · 2 days</p>
         <p>A gentle trail, a campfire evening and a fort to explore. A good first trip for beginners and groups of friends.</p>
         <p class="meta">Starts from: Pune, Mumbai, Sambhajinagar</p>
         <p class="price">₹1,499 per person</p>
-        <a class="btn" href="#" data-trip="Rajmachi Camping">Book on WhatsApp</a>
+        <p class="availability">Choose a preferred date; we’ll confirm availability.</p>
+        <button class="btn" type="button" data-open-trip="rajmachi">View itinerary &amp; request a date</button>
       </article>
     </div>
   </div>
 </section>
+
+<dialog id="tripDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-head">
+    <h2 id="dialogTitle"></h2>
+    <button class="dialog-close" type="button" aria-label="Close trip details">&times;</button>
+  </div>
+  <div class="dialog-body">
+    <div class="tab-list" role="tablist" aria-label="Trip information">
+      <button class="tab" id="overviewTab" type="button" role="tab" aria-selected="true" aria-controls="tripPanel" data-tab="overview">Overview</button>
+      <button class="tab" id="itineraryTab" type="button" role="tab" aria-selected="false" aria-controls="tripPanel" data-tab="itinerary" tabindex="-1">Itinerary</button>
+      <button class="tab" id="includedTab" type="button" role="tab" aria-selected="false" aria-controls="tripPanel" data-tab="included" tabindex="-1">Included</button>
+    </div>
+    <div class="tab-panel" id="tripPanel" role="tabpanel" aria-labelledby="overviewTab" tabindex="0"></div>
+    <form class="booking-form" id="bookingForm">
+      <h3>Request your place</h3>
+      <div class="booking-fields">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Preferred date<input name="date" type="date" required></label>
+        <label>Departure city<select name="city" required></select></label>
+        <label>Group size<input name="groupSize" type="number" min="1" max="20" value="1" required></label>
+      </div>
+      <p class="note booking-note">This sends a request on WhatsApp, not a confirmed booking. We’ll confirm the date, seats and final details with you.</p>
+      <button class="btn" type="submit">Request on WhatsApp</button>
+    </form>
+  </div>
+</dialog>
 
 <section id="custom" class="custom">
   <div class="wrap cols">
@@ -216,14 +264,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
       <p>Kashmir to Kanyakumari. Based in Nashik, trips across India.</p>
     </div>
     <div>
-      <p>WhatsApp: <a href="#" data-trip="">+91 94202 74009
-      <p>Instagram: <a href="https://instagram.com/k2k_backpackers">@k2kbackpackers</a></p>   
-      <p>Email: <a href="mailto:k2kbackpackers09@gmail.com</a></p>
+      <p>WhatsApp: <a href="#" data-whatsapp>+91 94202 74009</a></p>
+      <p>Instagram: <a href="https://instagram.com/k2k_backpackers">@k2kbackpackers</a></p>
+      <p>Email: <a href="mailto:k2kbackpackers09@gmail.com">k2kbackpackers09@gmail.com</a></p>
     </div>
   </div>
 </footer>
 
-<a class="wa" href="#" data-trip="">Chat on WhatsApp</a>
+<a class="wa" href="#" data-whatsapp>Chat on WhatsApp</a>
 
 <script>
 // 1) Put your WhatsApp number here: country code + number, digits only (example: 919876543210)
@@ -232,11 +280,8 @@ var WHATSAPP_NUMBER = "919420274009";
 function waLink(text){
   return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 }
-document.querySelectorAll("[data-trip]").forEach(function(a){
-  var t = a.getAttribute("data-trip");
-  var msg = t ? "Hi K2K Backpackers, I want to book: " + t + ". Please share the date, pickup point and details."
-              : "Hi K2K Backpackers, I’d like to know more about your trips.";
-  a.href = waLink(msg);
+document.querySelectorAll("[data-whatsapp]").forEach(function(a){
+  a.href = waLink("Hi K2K Backpackers, I’d like to know more about your trips.");
   a.target = "_blank"; a.rel = "noopener";
 });
 
@@ -252,6 +297,119 @@ chips.forEach(function(c){
       t.hidden = !(city === "all" || t.getAttribute("data-cities").split(" ").indexOf(city) > -1);
     });
   });
+});
+
+// Trip details and WhatsApp booking requests
+var tripInfo = {
+  kalsubai: {
+    overview: "A one-day sunrise trek to Maharashtra’s highest peak. Moderate difficulty; the final climb includes ladders. Listed price: ₹1,299 per person.",
+    itinerary: ["Meet at the confirmed pickup point and travel to the trailhead.", "Trek to the summit with a leader-led pace and breaks.", "Enjoy the sunrise and descend together; return timing is confirmed with the group."],
+    included: ["Experienced trek leader", "First-aid kit", "Pickup and meal details confirmed before booking"]
+  },
+  harishchandragad: {
+    overview: "A moderate two-day trek with an overnight camp near the fort. Listed price: ₹1,799 per person; tents, dinner and breakfast are included.",
+    itinerary: ["Travel to the trailhead and trek up with the group.", "Settle into camp, have dinner and rest overnight.", "Enjoy the morning views, have breakfast and descend together."],
+    included: ["Tent stay", "Dinner and breakfast", "Experienced trek leader and first-aid kit"]
+  },
+  rajmachi: {
+    overview: "An easy two-day camping trip with a gentle trail, campfire evening and fort visit. Listed price: ₹1,499 per person.",
+    itinerary: ["Travel to the trailhead and follow the gentle trail to camp.", "Enjoy the campfire evening and overnight stay.", "Visit the fort, then return with the group."],
+    included: ["Experienced trek leader", "First-aid kit", "Stay, meals and transport details confirmed before booking"]
+  }
+};
+var tripDialog = document.getElementById("tripDialog");
+var tripPanel = document.getElementById("tripPanel");
+var bookingForm = document.getElementById("bookingForm");
+var activeTrip = null;
+var tabs = document.querySelectorAll(".tab");
+
+function showTripTab(name){
+  var info = tripInfo[activeTrip.id];
+  tabs.forEach(function(tab){
+    var selected = tab.getAttribute("data-tab") === name;
+    tab.setAttribute("aria-selected", selected ? "true" : "false");
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  var selectedTab = document.querySelector('.tab[data-tab="' + name + '"]');
+  tripPanel.setAttribute("aria-labelledby", selectedTab.id);
+  tripPanel.textContent = "";
+  if(name === "overview"){
+    tripPanel.textContent = info.overview;
+    return;
+  }
+  var list = document.createElement("ul");
+  info[name].forEach(function(item){
+    var entry = document.createElement("li");
+    entry.textContent = item;
+    list.appendChild(entry);
+  });
+  tripPanel.appendChild(list);
+}
+
+document.querySelectorAll("[data-open-trip]").forEach(function(button){
+  button.addEventListener("click", function(){
+    var card = button.closest(".trip");
+    activeTrip = {
+      id: button.getAttribute("data-open-trip"),
+      title: card.querySelector("h3").textContent,
+      price: card.querySelector(".price").textContent,
+      cities: card.getAttribute("data-cities").split(" ")
+    };
+    document.getElementById("dialogTitle").textContent = activeTrip.title;
+    var citySelect = bookingForm.elements.city;
+    citySelect.textContent = "";
+    activeTrip.cities.forEach(function(city){
+      var option = document.createElement("option");
+      option.value = city;
+      option.textContent = city.charAt(0).toUpperCase() + city.slice(1);
+      citySelect.appendChild(option);
+    });
+    var dateInput = bookingForm.elements.date;
+    var today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    bookingForm.reset();
+    showTripTab("overview");
+    tripDialog.showModal();
+  });
+});
+
+tabs.forEach(function(tab, index){
+  tab.addEventListener("click", function(){
+    showTripTab(tab.getAttribute("data-tab"));
+  });
+  tab.addEventListener("keydown", function(event){
+    if(event.key === "ArrowRight" || event.key === "ArrowLeft"){
+      event.preventDefault();
+      var direction = event.key === "ArrowRight" ? 1 : -1;
+      var next = (index + direction + tabs.length) % tabs.length;
+      tabs[next].focus();
+      showTripTab(tabs[next].getAttribute("data-tab"));
+    }
+  });
+});
+
+document.querySelector(".dialog-close").addEventListener("click", function(){
+  tripDialog.close();
+});
+tripDialog.addEventListener("click", function(event){
+  if(event.target === tripDialog) tripDialog.close();
+});
+bookingForm.addEventListener("submit", function(event){
+  event.preventDefault();
+  if(!activeTrip || !bookingForm.reportValidity()) return;
+  var fields = bookingForm.elements;
+  var message = [
+    "Hi K2K Backpackers, I’d like to request a place.",
+    "Trip: " + activeTrip.title,
+    "Price shown: " + activeTrip.price,
+    "Name: " + fields.name.value,
+    "Preferred date: " + fields.date.value,
+    "Departure city: " + fields.city.value,
+    "Group size: " + fields.groupSize.value,
+    "Please confirm availability and final details."
+  ].join("\n");
+  window.open(waLink(message), "_blank", "noopener");
+  tripDialog.close();
 });
 
 // Custom trip form -> WhatsApp message
