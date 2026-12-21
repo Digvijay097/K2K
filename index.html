@@ -69,6 +69,9 @@ nav ul a:hover{color:var(--ochre)}
 .trip-photo{position:relative;height:190px;overflow:hidden;margin:-24px -24px 10px;border-radius:12px 12px 0 0;background:var(--mist)}
 .trip-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .trip-photo figcaption{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:4px;background:rgba(18,32,42,.78);color:#fff;font-size:.78rem}
+.trip-photo--portrait{height:auto;min-height:240px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+.trip-photo--portrait img{width:100%;height:auto;max-height:360px;object-fit:contain}
+.trip-photo--portrait figcaption{position:static;align-self:stretch;background:transparent;color:#fff;text-align:right;padding:8px 4px 2px}
 .trip h3{font-size:1.45rem;letter-spacing:-.02em}
 .meta{font-size:.9rem;color:var(--muted)}
 .price{font-family:var(--head);font-weight:700;font-size:1.35rem;color:var(--ink);margin-top:auto}
@@ -158,7 +161,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
 <section id="trips">
   <div class="wrap">
     <h2>Upcoming trips</h2>
-    <p class="lead">Pick your city to see trips that start near you. Book or ask questions on WhatsApp.</p>
+    <p class="lead">Pick your city to see trips that start near you. Ask on WhatsApp about other destinations and we’ll confirm the plan.</p>
     <div class="filters" role="group" aria-label="Filter by departure city">
       <button class="chip" data-city="all" aria-pressed="true">All cities</button>
       <button class="chip" data-city="nashik" aria-pressed="false">Nashik</button>
@@ -202,6 +205,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
         <p class="availability">Choose a preferred date; we’ll confirm availability.</p>
         <button class="btn" type="button" data-open-trip="rajmachi">View itinerary &amp; request a date</button>
       </article>
+      <article class="trip trip--enquiry" data-trip-id="salher" data-cities="" data-enquiry-only>
+        <figure class="trip-photo trip-photo--portrait">
+          <img src="assets/salher-fort.jpg" alt="Salher Fort on a green mountain ridge above the clouds, with trekkers on the summit trail" loading="lazy" decoding="async">
+          <figcaption>Photo: Pranav Chaury</figcaption>
+        </figure>
+        <h3>Salher Fort Camping</h3>
+        <p class="meta">Camping · Details confirmed on enquiry</p>
+        <p>Planning a camping trip to Salher Fort? Share your preferred dates and group size; K2K will confirm the route and camp arrangements.</p>
+        <p class="meta">Departure city: confirm with K2K</p>
+        <p class="price">Price on request</p>
+        <p class="availability">Ask us to confirm the itinerary, dates and availability.</p>
+        <button class="btn" type="button" data-open-trip="salher">Plan this trip</button>
+      </article>
+      <article class="trip trip--enquiry" data-trip-id="gokarna" data-cities="" data-enquiry-only>
+        <h3>Gokarna Coastal Trip</h3>
+        <p class="meta">Coastal getaway · Details confirmed on enquiry</p>
+        <p>Tell us when you’d like to visit Gokarna and your group size. K2K will confirm the itinerary, stay and travel options.</p>
+        <p class="meta">Departure city: confirm with K2K</p>
+        <p class="price">Price on request</p>
+        <p class="availability">Ask us to confirm the itinerary, dates and availability.</p>
+        <button class="btn" type="button" data-open-trip="gokarna">Plan this trip</button>
+      </article>
     </div>
   </div>
 </section>
@@ -223,7 +248,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
       <div class="booking-fields">
         <label>Your name<input name="name" required autocomplete="name"></label>
         <label>Preferred date<input name="date" type="date" required></label>
-        <label>Departure city<select name="city" required></select></label>
+        <label><span id="bookingCityLabel">Departure city</span><select name="city" required></select></label>
         <label>Group size<input name="groupSize" type="number" min="1" max="20" value="1" required></label>
       </div>
       <p class="note booking-note">This sends a request on WhatsApp, not a confirmed booking. We’ll confirm the date, seats and final details with you.</p>
@@ -341,6 +366,16 @@ var tripInfo = {
     overview: "An easy two-day camping trip with a gentle trail, campfire evening and fort visit. Listed price: ₹1,499 per person.",
     itinerary: ["Travel to the trailhead and follow the gentle trail to camp.", "Enjoy the campfire evening and overnight stay.", "Visit the fort, then return with the group."],
     included: ["Experienced trek leader", "First-aid kit", "Stay, meals and transport details confirmed before booking"]
+  },
+  salher: {
+    overview: "Enquiry-only Salher Fort camping trip. K2K will confirm the route, trip length, camping arrangements, dates and price before booking.",
+    itinerary: ["Share your preferred dates, starting city and group size.", "K2K will confirm the route, duration, camp arrangements and travel options.", "Review the final itinerary and price with K2K before confirming."],
+    included: ["No inclusions are confirmed on this page.", "Ask K2K to confirm camping setup, meals, transport, guides and permits."]
+  },
+  gokarna: {
+    overview: "Enquiry-only Gokarna coastal trip. K2K will confirm the itinerary, duration, stay, travel options, dates and price before booking.",
+    itinerary: ["Share your preferred dates, starting city, group size and trip preferences.", "K2K will confirm possible route, accommodation and transport options.", "Review the final itinerary and price with K2K before confirming."],
+    included: ["No inclusions are confirmed on this page.", "Ask K2K to confirm accommodation, meals, transport and activities."]
   }
 };
 var tripDialog = document.getElementById("tripDialog");
@@ -379,17 +414,26 @@ document.querySelectorAll("[data-open-trip]").forEach(function(button){
       id: button.getAttribute("data-open-trip"),
       title: card.querySelector("h3").textContent,
       price: card.querySelector(".price").textContent,
-      cities: card.getAttribute("data-cities").split(" ")
+      cities: card.getAttribute("data-cities").split(" ").filter(Boolean),
+      enquiryOnly: card.hasAttribute("data-enquiry-only")
     };
     document.getElementById("dialogTitle").textContent = activeTrip.title;
     var citySelect = bookingForm.elements.city;
     citySelect.textContent = "";
-    activeTrip.cities.forEach(function(city){
+    var cityLabel = document.getElementById("bookingCityLabel");
+    cityLabel.textContent = activeTrip.enquiryOnly ? "Preferred starting city" : "Departure city";
+    var cities = activeTrip.enquiryOnly
+      ? ["nashik", "mumbai", "pune", "sambhajinagar", "other"]
+      : activeTrip.cities;
+    cities.forEach(function(city){
       var option = document.createElement("option");
       option.value = city;
-      option.textContent = city.charAt(0).toUpperCase() + city.slice(1);
+      option.textContent = city === "other" ? "Other / discuss with K2K" : city.charAt(0).toUpperCase() + city.slice(1);
       citySelect.appendChild(option);
     });
+    document.querySelector(".booking-note").textContent = activeTrip.enquiryOnly
+      ? "This is an enquiry, not a confirmed booking. Your city and date are preferences; K2K will confirm the plan, availability and price on WhatsApp."
+      : "This sends a request on WhatsApp, not a confirmed booking. We’ll confirm the date, seats and final details with you.";
     var dateInput = bookingForm.elements.date;
     var today = new Date();
     dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
